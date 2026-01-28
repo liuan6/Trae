@@ -1,0 +1,86 @@
+<view class="container fade-in">
+  <!-- 商品图轮播 -->
+  <swiper class="product-swiper" indicator-dots="{{true}}" autoplay="{{true}}" circular="{{true}}" indicator-active-color="#fff">
+    <block wx:for="{{product.media.images}}" wx:key="*this">
+      <swiper-item>
+        <image src="{{item}}" mode="aspectFill" class="slide-image"></image>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <!-- 商品基本信息 -->
+  <view class="info-card card">
+    <view class="price-row">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{product.price}}</text>
+      <text class="original-price" wx:if="{{product.originalPrice}}">¥{{product.originalPrice}}</text>
+      <text class="sales-count">已售 {{product.sales}}</text>
+    </view>
+    <text class="product-title">{{product.name}}</text>
+    <text class="product-desc">{{product.desc}}</text>
+  </view>
+
+  <!-- 规格选择 -->
+  <view class="section card">
+    <view class="spec-header">
+      <text class="section-title">规格选择</text>
+    </view>
+    <view class="spec-list">
+      <view 
+        class="spec-item {{selectedSpec === index ? 'active' : ''}}" 
+        wx:for="{{product.specs}}" 
+        wx:key="index"
+        bindtap="selectSpec"
+        data-index="{{index}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价模块 -->
+  <view class="section card">
+    <view class="section-header">
+      <text class="section-title">用户评价 ({{product.reviews.length}})</text>
+      <text class="more-link">查看全部 ></text>
+    </view>
+    <view class="review-list">
+      <view class="review-item" wx:for="{{product.reviews}}" wx:key="id">
+        <view class="review-header">
+          <view class="reviewer-avatar"></view>
+          <text class="reviewer-name">{{item.user}}</text>
+          <text class="review-date">{{item.date}}</text>
+        </view>
+        <text class="review-content">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品详情图 -->
+  <view class="detail-images">
+    <view class="detail-title">—— 商品详情 ——</view>
+    <image 
+      wx:for="{{product.detailImages}}" 
+      wx:key="*this" 
+      src="{{item}}" 
+      mode="widthFix" 
+      class="detail-img"
+    ></image>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-bar">
+    <view class="icon-btn">
+      <view class="icon">🛒</view>
+      <text>购物车</text>
+    </view>
+    <view class="icon-btn">
+      <view class="icon">⭐</view>
+      <text>收藏</text>
+    </view>
+    <view class="btn-group">
+      <view class="btn cart-btn" bindtap="addToCart">加入购物车</view>
+      <view class="btn buy-btn" bindtap="buyNow">立即购买</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 内容输入区 -->
+  <view class="editor-area">
+    <textarea 
+      class="content-input" 
+      placeholder="分享你的东坑旅行故事..." 
+      maxlength="2000"
+      bindinput="onContentInput"
+      value="{{content}}"
+    ></textarea>
+  </view>
+
+  <!-- 多媒体选择区 -->
+  <view class="media-area">
+    <view class="media-grid">
+      <block wx:for="{{mediaList}}" wx:key="index">
+        <view class="media-item">
+          <image wx:if="{{item.type === 'image'}}" src="{{item.tempFilePath}}" mode="aspectFill" class="media-content"></image>
+          <video wx:if="{{item.type === 'video'}}" src="{{item.tempFilePath}}" class="media-content" show-center-play-btn="{{false}}"></video>
+          <view class="delete-btn" catchtap="deleteMedia" data-index="{{index}}">×</view>
+        </view>
+      </block>
+      <view class="add-btn" bindtap="chooseMedia" wx:if="{{mediaList.length < 9}}">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签选择 -->
+  <view class="tag-area">
+    <view class="section-title">添加标签</view>
+    <view class="tag-list">
+      <view 
+        class="tag-item {{selectedTag === item ? 'active' : ''}}" 
+        wx:for="{{tags}}" 
+        wx:key="*this"
+        bindtap="selectTag"
+        data-tag="{{item}}"
+      ># {{item}}</view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-action">
+    <view class="draft-btn" bindtap="saveDraft">存草稿</view>
+    <button class="publish-btn" type="primary" bindtap="publish">发布动态</button>
+  </view>
+</view>

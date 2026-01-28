@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 顶部天气 (模拟) -->
+  <view class="weather-card">
+    <view class="weather-info">
+      <text class="temperature">26°C</text>
+      <text class="weather-desc">多云 | 东坑镇</text>
+    </view>
+    <view class="weather-icon">☁️</view>
+  </view>
+
+  <!-- 路线推荐 -->
+  <view class="section-title">主题路线推荐</view>
+  <view class="route-list">
+    <view class="route-card" wx:for="{{routes}}" wx:key="id" bindtap="viewRoute" data-id="{{item.id}}">
+      <view class="route-img" style="background-color: {{item.color}};"></view>
+      <view class="route-info">
+        <text class="route-name">{{item.name}}</text>
+        <text class="route-tags">{{item.tags}}</text>
+        <text class="route-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实用信息 -->
+  <view class="section-title">实用信息</view>
+  <view class="info-grid">
+    <view class="info-item">
+      <view class="info-icon">🚌</view>
+      <text>交通指南</text>
+    </view>
+    <view class="info-item">
+      <view class="info-icon">🏨</view>
+      <text>住宿推荐</text>
+    </view>
+    <view class="info-item">
+      <view class="info-icon">🍽️</view>
+      <text>餐饮美食</text>
+    </view>
+    <view class="info-item">
+      <view class="info-icon">🚽</view>
+      <text>公共设施</text>
+    </view>
+  </view>
+</view>

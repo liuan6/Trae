@@ -1,0 +1,77 @@
+<view class="container fade-in" wx:if="{{post}}">
+  <!-- 动态主体 -->
+  <view class="post-card card">
+    <view class="post-header">
+      <image class="user-avatar" src="{{post.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{post.user}}</text>
+        <text class="post-time">{{post.timeStr}}</text>
+      </view>
+    </view>
+    <text class="post-content">{{post.content}}</text>
+    <view class="post-images" wx:if="{{post.images.length > 0}}">
+      <image 
+        class="post-img" 
+        wx:for="{{post.images}}" 
+        wx:for-item="img" 
+        wx:key="*this" 
+        src="{{img}}" 
+        mode="widthFix"
+      ></image>
+    </view>
+    <view class="post-footer">
+      <view class="action-item" bindtap="likePost">
+        <text>{{post.isLiked ? '❤️' : '🤍'}} {{post.likes}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="comments-section card">
+    <view class="section-title">全部评论 ({{post.comments ? post.comments.length : 0}})</view>
+    <block wx:if="{{post.comments && post.comments.length > 0}}">
+      <view class="comment-item" wx:for="{{post.comments}}" wx:key="id">
+        <view class="comment-main">
+          <image class="comment-avatar" src="/images/default-avatar.png"></image>
+          <view class="comment-body">
+            <view class="comment-header">
+              <text class="comment-user">{{item.user}}</text>
+              <view class="comment-like" bindtap="likeComment" data-id="{{item.id}}">
+                <text>{{item.isLiked ? '👍' : '👍🏻'}} {{item.likes || 0}}</text>
+              </view>
+            </view>
+            <text class="comment-text">{{item.content}}</text>
+            <view class="comment-actions">
+              <text class="comment-time">{{item.timeStr}}</text>
+              <text class="reply-btn" bindtap="showReplyInput" data-id="{{item.id}}" data-user="{{item.user}}">回复</text>
+            </view>
+            
+            <!-- 回复列表 -->
+            <view class="reply-list" wx:if="{{item.replies && item.replies.length > 0}}">
+              <view class="reply-item" wx:for="{{item.replies}}" wx:for-item="reply" wx:key="id">
+                <text class="reply-user">{{reply.user}}</text>
+                <text class="reply-content">: {{reply.content}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-comments">暂无评论，快来抢沙发~</view>
+    </block>
+  </view>
+
+  <!-- 底部评论框 -->
+  <view class="comment-bar">
+    <input 
+      class="comment-input" 
+      placeholder="{{replyTo ? '回复 ' + replyTo : '说点什么...'}}" 
+      value="{{inputValue}}"
+      bindinput="onInput"
+      focus="{{inputFocus}}"
+      bindblur="onBlur"
+    />
+    <view class="send-btn" bindtap="sendComment">发送</view>
+  </view>
+</view>

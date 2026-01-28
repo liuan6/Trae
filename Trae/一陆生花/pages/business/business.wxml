@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 头部介绍 -->
+  <view class="header">
+    <text class="header-title">商务合作</text>
+    <text class="header-subtitle">携手一陆生花，共创产业未来</text>
+  </view>
+
+  <!-- 服务项目 -->
+  <view class="section">
+    <view class="section-title">我们的服务</view>
+    <view class="service-list">
+      <view class="service-item">
+        <text class="service-name">团体采购</text>
+        <text class="service-desc">优质青梅产品、文创礼品大宗采购优惠。</text>
+      </view>
+      <view class="service-item">
+        <text class="service-name">定制文旅</text>
+        <text class="service-desc">企业团建、研学旅行专属路线定制。</text>
+      </view>
+      <view class="service-item">
+        <text class="service-name">品牌联名</text>
+        <text class="service-desc">非遗IP授权、产品联合开发与推广。</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 合作资源 -->
+  <view class="section">
+    <view class="section-title">开放资源</view>
+    <view class="resource-grid">
+      <view class="resource-item">广告位招租</view>
+      <view class="resource-item">内容共创</view>
+      <view class="resource-item">活动承接</view>
+      <view class="resource-item">直播带货</view>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="contact-section">
+    <button class="contact-btn" type="primary" open-type="contact">在线客服咨询</button>
+    <button class="contact-btn secondary" bindtap="callPhone">拨打商务热线</button>
+  </view>
+</view>

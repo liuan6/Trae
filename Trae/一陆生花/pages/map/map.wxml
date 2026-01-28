@@ -1,0 +1,78 @@
+<view class="container map-container">
+  <!-- 搜索栏 -->
+  <view class="search-panel">
+    <view class="search-input-box">
+      <icon type="search" size="14" color="#666"/>
+      <input 
+        class="search-input" 
+        placeholder="搜索景点、非遗..." 
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+    </view>
+    <view class="layer-toggle {{showIch ? 'active' : ''}}" bindtap="toggleLayer">
+      <text>非遗图层</text>
+    </view>
+  </view>
+
+  <map 
+    id="myMap"
+    longitude="{{longitude}}" 
+    latitude="{{latitude}}" 
+    scale="{{scale}}" 
+    markers="{{markers}}" 
+    show-location
+    bindmarkertap="onMarkerTap"
+    bindcallouttap="onCalloutTap"
+    class="map"
+  ></map>
+  
+  <view class="map-controls">
+    <view class="control-btn" bindtap="moveToLocation">
+      <text>定位</text>
+    </view>
+    <view class="control-btn" bindtap="resetMap">
+      <text>全览</text>
+    </view>
+  </view>
+
+  <!-- 底部详情列表面板 -->
+  <view class="list-panel {{showList ? 'show' : ''}}">
+    <view class="panel-handle" bindtap="toggleListPanel"></view>
+    <scroll-view scroll-y="true" class="panel-scroll">
+      <view class="panel-title">
+        <text>{{showIch ? '非遗项目' : '热门景点'}}</text>
+        <text class="panel-count">共 {{markers.length}} 个</text>
+      </view>
+      <view 
+        class="list-item" 
+        wx:for="{{markers}}" 
+        wx:key="id"
+        bindtap="onListItemTap"
+        data-id="{{item.id}}"
+      >
+        <view class="item-icon {{item.type}}">{{item.type === 'ich' ? '非遗' : '景点'}}</view>
+        <view class="item-info">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-desc">{{item.desc}}</text>
+        </view>
+        <view class="item-nav">
+          <text class="nav-text">></text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 选中弹窗 (复用原有逻辑，样式微调) -->
+  <view class="location-card" wx:if="{{selectedMarker}}">
+    <view class="card-header">
+      <text class="card-title">{{selectedMarker.title}}</text>
+      <view class="card-close" bindtap="closeCard">×</view>
+    </view>
+    <text class="card-desc">{{selectedMarker.desc}}</text>
+    <view class="card-actions">
+      <button class="action-btn" size="mini" type="primary" bindtap="openNavigation">导航去这里</button>
+      <button class="action-btn" size="mini" bindtap="viewDetail">查看详情</button>
+    </view>
+  </view>
+</view>

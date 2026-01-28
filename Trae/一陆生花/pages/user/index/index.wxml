@@ -1,0 +1,50 @@
+<view class="container fade-in">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <block wx:if="{{userInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <text class="user-id">ID: {{10000 + userInfo.time % 10000}}</text>
+      </view>
+      <view class="edit-btn" bindtap="editProfile">编辑</view>
+    </block>
+    <block wx:else>
+      <view class="avatar-placeholder"></view>
+      <view class="login-tips">
+        <text class="login-title">未登录</text>
+        <text class="login-desc">登录后体验更多功能</text>
+      </view>
+      <button class="login-btn" type="primary" size="mini" bindtap="login">立即登录</button>
+    </block>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list card">
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/user/orders/orders">
+      <view class="menu-icon">📦</view>
+      <text class="menu-text">我的订单</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showTips">
+      <view class="menu-icon">❤️</view>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showTips">
+      <view class="menu-icon">📍</view>
+      <text class="menu-text">收货地址</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="contactService">
+      <view class="menu-icon">🎧</view>
+      <text class="menu-text">联系客服</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-area" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

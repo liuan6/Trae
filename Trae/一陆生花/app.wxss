@@ -1,0 +1,91 @@
+/** app.wxss **/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+} 
+
+page {
+  /* 色彩体系：高饱和蓝绿 + 自然大地色 */
+  --primary-color: #00897B; /* 蓝绿色 - 主色调 (Teal 600) */
+  --primary-light: #4DB6AC; /* 浅蓝绿 - 辅助/高亮 (Teal 300) */
+  --primary-dark: #004D40;  /* 深蓝绿 - 强调/文本 (Teal 900) */
+  
+  --secondary-color: #C0A062; /* 泥土黄/古铜金 - 文化点缀 */
+  --accent-color: #D84315;    /* 丹霞红 - 强调/价格 (Deep Orange 800) */
+  
+  --bg-color: #F5F7F6;        /* 极淡灰绿/米白 - 页面背景 */
+  --card-bg: #FFFFFF;         /* 卡片背景 */
+  
+  --text-main: #2C3E50;       /* 主要文字 - 深灰蓝 */
+  --text-sub: #607D8B;        /* 次要文字 - 灰蓝 */
+  --text-light: #90A4AE;      /* 辅助文字 - 浅灰蓝 */
+
+  /* 字体规范 */
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Serif CN", serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: var(--text-main);
+  
+  background-color: var(--bg-color);
+}
+
+/* 通用卡片样式 */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 137, 123, 0.08); /* 蓝绿色阴影 */
+  margin: 20rpx;
+  padding: 30rpx;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.card:active {
+  transform: scale(0.98);
+}
+
+/* 通用按钮样式 */
+button[type="primary"] {
+  background-color: var(--primary-color) !important;
+  color: #FFFFFF !important;
+  border-radius: 40rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 16rpx rgba(0, 137, 123, 0.3);
+}
+
+/* 标题修饰 - 左侧竖线 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 0 10rpx;
+}
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--primary-dark);
+  position: relative;
+  padding-left: 24rpx;
+}
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background-color: var(--secondary-color);
+  border-radius: 4rpx;
+}
+
+/* 页面过渡动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}

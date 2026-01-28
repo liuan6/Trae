@@ -1,0 +1,117 @@
+/* pages/community/post-create/post-create.wxss */
+.container {
+  padding-bottom: 120rpx;
+  background-color: #fff;
+  min-height: 100vh;
+}
+
+.editor-area {
+  padding: 30rpx;
+}
+.content-input {
+  width: 100%;
+  height: 300rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.media-area {
+  padding: 0 30rpx;
+  margin-bottom: 40rpx;
+}
+.media-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+.media-item, .add-btn {
+  width: 210rpx;
+  height: 210rpx;
+  border-radius: 12rpx;
+  position: relative;
+  overflow: hidden;
+}
+.media-content {
+  width: 100%;
+  height: 100%;
+}
+.add-btn {
+  background-color: #F5F7F6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2rpx dashed #d0d0d0;
+}
+.add-icon {
+  font-size: 60rpx;
+  color: #ccc;
+  font-weight: 300;
+}
+.delete-btn {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: rgba(0,0,0,0.5);
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 36rpx;
+  font-size: 32rpx;
+}
+
+.tag-area {
+  padding: 0 30rpx;
+  border-top: 20rpx solid #F5F7F6;
+  padding-top: 30rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  color: var(--text-main);
+  margin-bottom: 20rpx;
+  font-weight: bold;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+.tag-item {
+  padding: 10rpx 24rpx;
+  background-color: #F5F7F6;
+  color: var(--text-sub);
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  transition: all 0.3s;
+}
+.tag-item.active {
+  background-color: var(--primary-light);
+  color: #fff;
+}
+
+.footer-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100rpx;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.05);
+  z-index: 100;
+}
+.draft-btn {
+  flex: 1;
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 30rpx;
+}
+.publish-btn {
+  flex: 2;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+}

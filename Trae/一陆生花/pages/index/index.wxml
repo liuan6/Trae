@@ -1,0 +1,92 @@
+<view class="container fade-in">
+  <!-- 顶部 Banner - 增加文化纹理叠加效果模拟 -->
+  <view class="banner-wrapper">
+    <swiper class="banner" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{4000}}" duration="{{800}}" circular="{{true}}" indicator-active-color="#FFFFFF">
+      <block wx:for="{{banners}}" wx:key="id">
+        <swiper-item>
+          <view class="banner-item" style="background: linear-gradient(135deg, {{item.color}} 0%, var(--primary-dark) 100%);">
+            <view class="banner-content">
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-subtitle">探寻东坑非遗之美</text>
+            </view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <!-- 快捷导航 - 圆角卡片浮动风格 -->
+  <view class="nav-container">
+    <view class="nav-grid card">
+      <view class="nav-item" bindtap="navigateTo" data-url="/pages/service/service" hover-class="nav-hover">
+        <view class="nav-icon-box service-bg">
+          <view class="nav-icon">🧭</view>
+        </view>
+        <text class="nav-text">服务指南</text>
+      </view>
+      <view class="nav-item" bindtap="navigateTo" data-url="/pages/business/business" hover-class="nav-hover">
+        <view class="nav-icon-box business-bg">
+          <view class="nav-icon">🤝</view>
+        </view>
+        <text class="nav-text">商务合作</text>
+      </view>
+      <view class="nav-item" bindtap="switchTab" data-url="/pages/map/map" hover-class="nav-hover">
+        <view class="nav-icon-box map-bg">
+          <view class="nav-icon">🗺️</view>
+        </view>
+        <text class="nav-text">文旅地图</text>
+      </view>
+      <view class="nav-item" bindtap="switchTab" data-url="/pages/shop/shop" hover-class="nav-hover">
+        <view class="nav-icon-box shop-bg">
+          <view class="nav-icon">🛍️</view>
+        </view>
+        <text class="nav-text">青梅商城</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心板块：非遗展示 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">东坑非遗 · 匠心传承</text>
+      <view class="more-btn" bindtap="switchTab" data-url="/pages/map/map">
+        <text>更多</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+    <scroll-view class="heritage-scroll" scroll-x="true" enable-flex="true">
+      <view class="heritage-card" wx:for="{{heritages}}" wx:key="id">
+        <view class="heritage-img-box" style="background-color: {{item.color}};">
+          <view class="heritage-tag">非遗</view>
+        </view>
+        <view class="heritage-info">
+          <text class="card-title">{{item.name}}</text>
+          <text class="card-desc">百年传承，文化瑰宝</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 核心板块：青梅精选 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">青梅精选 · 地道风味</text>
+      <view class="more-btn" bindtap="switchTab" data-url="/pages/shop/shop">
+        <text>去购买</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+    <view class="product-list">
+      <view class="product-item card" wx:for="{{products}}" wx:key="id">
+        <view class="product-img" style="background-color: {{item.bg || '#e0e0e0'}};"></view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-meta">
+            <text class="product-price">¥{{item.price}}</text>
+            <view class="buy-btn">抢购</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

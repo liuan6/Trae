@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="editor-card card">
+    <textarea 
+      class="editor-input" 
+      placeholder="写下你的打卡心得..." 
+      maxlength="200"
+      bindinput="onInput"
+      value="{{content}}"
+    ></textarea>
+    <view class="word-count">{{content.length}}/200</view>
+    
+    <view class="media-uploader">
+      <view class="media-item" wx:for="{{images}}" wx:key="*this">
+        <image class="media-img" src="{{item}}" mode="aspectFill"></image>
+        <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="upload-btn" bindtap="chooseImage" wx:if="{{images.length < 3}}">
+        <text class="plus">+</text>
+        <text class="upload-text">上传图片</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="submit-btn" type="primary" bindtap="submit">发布打卡</button>
+</view>

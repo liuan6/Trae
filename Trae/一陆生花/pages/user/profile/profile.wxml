@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-item">
+      <text class="label">头像</text>
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      </button>
+    </view>
+    <view class="form-item">
+      <text class="label">昵称</text>
+      <input type="nickname" class="input" placeholder="请输入昵称" value="{{userInfo.nickName}}" bindchange="onNicknameChange"/>
+    </view>
+  </view>
+
+  <button class="save-btn" type="primary" bindtap="saveProfile">保存修改</button>
+</view>

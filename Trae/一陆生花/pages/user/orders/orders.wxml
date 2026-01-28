@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="order-list">
+    <block wx:if="{{orders.length > 0}}">
+      <view class="order-item card" wx:for="{{orders}}" wx:key="id">
+        <view class="order-header">
+          <text class="order-id">订单号：{{item.id}}</text>
+          <text class="order-status">{{item.status === 'PAID' ? '已支付' : '待支付'}}</text>
+        </view>
+        
+        <!-- 商品列表支持多个 -->
+        <block wx:if="{{item.items}}">
+           <view class="order-content" wx:for="{{item.items}}" wx:for-item="prod" wx:key="*this">
+            <view class="product-img" style="background-color: {{prod.image || '#eee'}}"></view>
+            <view class="product-info">
+              <text class="product-name">{{prod.productName}}</text>
+              <view class="product-meta">
+                <text class="product-spec">{{prod.spec}}</text>
+                <text class="product-count">x{{prod.count}}</text>
+              </view>
+              <text class="product-price">¥{{prod.price}}</text>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+           <!-- 兼容旧数据 -->
+           <view class="order-content">
+            <view class="product-img" style="background-color: {{item.image || '#eee'}}"></view>
+            <view class="product-info">
+              <text class="product-name">{{item.productName}}</text>
+              <text class="product-spec">{{item.spec}}</text>
+              <text class="product-price">¥{{item.price}}</text>
+            </view>
+          </view>
+        </block>
+
+        <view class="order-total">
+          <text>共 {{item.items ? item.items.length : 1}} 件商品，实付：</text>
+          <text class="total-amount">¥{{item.totalAmount || item.price}}</text>
+        </view>
+
+        <!-- 物流信息 -->
+        <view class="logistics-box" wx:if="{{item.logistics}}">
+          <view class="logistics-header">
+            <text class="logistics-company">{{item.logistics.company}} {{item.logistics.trackingNo}}</text>
+            <text class="logistics-status">{{item.logistics.status}}</text>
+          </view>
+          <view class="logistics-timeline">
+            <view class="trace-item" wx:for="{{item.logistics.traces}}" wx:for-item="trace" wx:key="index">
+              <view class="trace-dot {{index === 0 ? 'active' : ''}}"></view>
+              <view class="trace-content">
+                <text class="trace-desc">{{trace.desc}}</text>
+                <text class="trace-time">{{trace.timeStr}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="order-footer">
+          <text class="pay-method">支付方式：{{item.paymentMethod}}</text>
+          <text class="order-time">{{item.timeStr}}</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-state">
+        <text>暂无订单记录</text>
+      </view>
+    </block>
+  </view>
+</view>
